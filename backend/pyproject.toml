@@ -1,0 +1,22 @@
+# Phase 38 (5/18) — mutmut mutation-testing configuration.
+#
+# This file exists ONLY to configure mutmut. It is not a packaging spec;
+# do not add build-system, project, or other tool sections here without
+# checking that they don't conflict with the existing requirements.txt-
+# driven install flow.
+#
+# IMPORTANT: mutmut v3.x has an incompatibility with current Python
+# multiprocessing semantics (`set_start_method('fork')` re-call crashes
+# when the trampoline re-imports mutmut.__main__ from a test subprocess).
+# Phase 38 pins to mutmut v2.x — see requirements.txt and the
+# `mutmut-check` Makefile target. The Makefile passes the path-to-mutate
+# via CLI args, so this file is currently here for documentation and as
+# a placeholder if we move back to v3.
+
+[tool.mutmut]
+# Scope: only mutate the shared metrics module. These are pure functions
+# with deterministic property + metamorphic + exact-value tests — exactly
+# the surface where mutation testing pays off. Expanding scope is
+# intentional and should be done one module at a time (each new path
+# needs proportionate test coverage).
+paths_to_mutate = ["services/metrics.py"]

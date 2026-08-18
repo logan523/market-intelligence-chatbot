@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Market Intelligence Chatbot — Dev Test</title>
+  <style>
+    body {
+      font-family: Inter, system-ui, sans-serif;
+      margin: 0;
+      padding: 40px;
+      background: #f8fafc;
+      color: #1e293b;
+    }
+    h1 { font-size: 24px; margin-bottom: 8px; }
+    p { color: #64748b; font-size: 14px; }
+    .info {
+      background: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 20px;
+      max-width: 500px;
+      margin-top: 24px;
+    }
+    .info code {
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Market Intelligence Chatbot — Test Environment</h1>
+  <p>The chat widget should appear as a floating button in the bottom-right corner.</p>
+
+  <div class="info">
+    <p><strong>Dev mode is ON</strong> — WordPress auth is bypassed.</p>
+    <p>Backend: <code>http://localhost:8000</code></p>
+    <p>Try asking:</p>
+    <ul>
+      <li>"What land sold in Texas in the last 6 months?"</li>
+      <li>"Average price per acre in Florida?"</li>
+      <li>"Show me landlocked properties in Colorado"</li>
+    </ul>
+  </div>
+
+  <!-- Widget configuration -->
+  <script>
+    window.MarketChatbot = {
+      backendUrl: 'http://localhost:8000',
+      primaryColor: '#1a3a2a',
+      widgetTitle: 'Market Intelligence',
+      devMode: true
+    };
+  </script>
+
+  <!-- Vite dev server loads the widget module -->
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+</html>

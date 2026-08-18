@@ -1,0 +1,87 @@
+{
+  "_doc": [
+    "Sub-state region OVERRIDES for deterministic region scoping",
+    "(services/region_scope.py). This is an OVERRIDE layer, not the whole map:",
+    "the blanket resolver (region_scope.cardinal_region_counties) computes cardinal",
+    "regions (north/south by latitude, east/west by longitude, central by the",
+    "middle latitude third) for ALL 51 states from data/county_centroids.csv. So",
+    "'(northern|southern|eastern|western|central) <state>' is answerable everywhere",
+    "WITHOUT a per-state entry here.",
+    "",
+    "Two kinds of override live here:",
+    "  1. A cardinal key (northern/southern/...) whose curated county set replaces",
+    "     the plain tertile — e.g. GA 'northern' = the North Georgia mountains,",
+    "     which deliberately excludes the metro-Atlanta core the tertile includes.",
+    "  2. A NAMED region (has an 'aliases' list) — a colloquial region that is NOT",
+    "     a cardinal direction, so the blanket resolver can't produce it: the Rio",
+    "     Grande Valley, the Texas/Florida Panhandle, the Texas Hill Country.",
+    "     region_scope.detect_named_region matches any alias -> (state, key).",
+    "",
+    "region_scope.region_counties checks this override FIRST, then falls back to",
+    "the blanket resolver. The exact county set is ALWAYS disclosed in the parcel",
+    "filter line (services/parcel_filter_summary.py) so a fuzzy boundary is a",
+    "VISIBLE, correctable choice. Boundaries are a product call — the stakeholder blesses; a",
+    "change is data-only. County names must match county_name.keyword in",
+    "main_data_index (validated against county_centroids.csv when added).",
+    "",
+    "This file + county_centroids.csv are checksum-pinned in data/MANIFEST.sha256;",
+    "after editing either, re-run scripts/refresh-data-manifest.sh."
+  ],
+  "regions": {
+    "GA": {
+      "northern": {
+        "label": "North Georgia",
+        "basis": "OVERRIDE of the blanket tertile: the 30 counties with county-centroid latitude >= 34.0 N (North Georgia mountains + northern exurbs; excludes the metro-Atlanta core the plain top-third tertile would include). Seeded 2026-07-01. Pending the stakeholder sign-off.",
+        "counties": [
+          "Banks", "Bartow", "Catoosa", "Chattooga", "Cherokee", "Dade",
+          "Dawson", "Elbert", "Fannin", "Floyd", "Forsyth", "Franklin",
+          "Gilmer", "Gordon", "Habersham", "Hall", "Hart", "Jackson",
+          "Lumpkin", "Madison", "Murray", "Pickens", "Polk", "Rabun",
+          "Stephens", "Towns", "Union", "Walker", "White", "Whitfield"
+        ]
+      }
+    },
+    "TX": {
+      "rgv": {
+        "label": "Rio Grande Valley",
+        "aliases": ["rio grande valley", "the rio grande valley", "rgv", "the valley"],
+        "basis": "The 4-county Rio Grande Valley (the deep-south TX border, not the latitude-third 'southern texas' which also includes Houston/Austin/San Antonio). Validated against county_centroids.csv 2026-07-01. Pending the stakeholder sign-off.",
+        "counties": ["Cameron", "Hidalgo", "Starr", "Willacy"]
+      },
+      "panhandle": {
+        "label": "Texas Panhandle",
+        "aliases": ["texas panhandle", "tx panhandle"],
+        "basis": "The canonical Texas Panhandle (the 25 of the 26 official counties that have parcel data — Donley has none). Validated 2026-07-01. Pending the stakeholder sign-off.",
+        "counties": [
+          "Armstrong", "Briscoe", "Carson", "Castro", "Childress",
+          "Collingsworth", "Dallam", "Deaf Smith", "Gray", "Hall",
+          "Hansford", "Hartley", "Hemphill", "Hutchinson", "Lipscomb",
+          "Moore", "Ochiltree", "Oldham", "Parmer", "Potter", "Randall",
+          "Roberts", "Sherman", "Swisher", "Wheeler"
+        ]
+      },
+      "hill_country": {
+        "label": "Texas Hill Country",
+        "aliases": ["texas hill country", "the hill country", "hill country"],
+        "basis": "The 15 core Hill Country counties (Central TX). Colloquial region with no crisp boundary; disclosed county set. Validated 2026-07-01. Pending the stakeholder sign-off.",
+        "counties": [
+          "Bandera", "Blanco", "Burnet", "Comal", "Edwards", "Gillespie",
+          "Hays", "Kendall", "Kerr", "Kimble", "Llano", "Mason", "Medina",
+          "Real", "Uvalde"
+        ]
+      }
+    },
+    "FL": {
+      "panhandle": {
+        "label": "Florida Panhandle",
+        "aliases": ["florida panhandle", "fl panhandle", "the florida panhandle"],
+        "basis": "The 15 NW Florida panhandle counties (county-centroid longitude <= -84.0). Validated 2026-07-01. Pending the stakeholder sign-off.",
+        "counties": [
+          "Bay", "Calhoun", "Escambia", "Franklin", "Gadsden", "Gulf",
+          "Holmes", "Jackson", "Leon", "Liberty", "Okaloosa", "Santa Rosa",
+          "Wakulla", "Walton", "Washington"
+        ]
+      }
+    }
+  }
+}

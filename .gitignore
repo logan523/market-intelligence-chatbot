@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.hypothesis/
+.mypy_cache/
+*.egg-info/
+.venv/
+venv/
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+!.env.production.example
+
+# Node / widget
+node_modules/
+widget/dist/
+*.tsbuildinfo
+
+# Data / local artifacts
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/

@@ -1,0 +1,8 @@
+name,state,county_fips,city_fips,county_listings,city_listings,county_share
+baltimore,MD,24005,24510,1458,403,0.7834
+st louis,MO,29189,29510,944,370,0.7184
+bedford,VA,51019,51515,1684,0,1.0
+fairfax,VA,51059,51600,848,7,0.9918
+franklin,VA,51067,51620,2423,36,0.9854
+richmond,VA,51159,51760,192,370,0.3416
+roanoke,VA,51161,51770,956,559,0.631

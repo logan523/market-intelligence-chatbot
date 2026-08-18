@@ -1,0 +1,2 @@
+/* Dev mode styles — in production, styles are inlined via Shadow DOM in main.tsx */
+/* This file is imported for Vite dev server HMR support only */

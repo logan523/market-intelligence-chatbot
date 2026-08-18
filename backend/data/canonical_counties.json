@@ -1,0 +1,46 @@
+{
+  "_doc": [
+    "Phase 21.B Step 2 (5/10) — canonical FIPS codes that the chatbot is",
+    "known to be regularly asked about. Used by",
+    "`services/startup_assertions._assert_canonical_counties_resolve` to",
+    "fail-hard at startup if the FIPS lookup dict can't resolve any of",
+    "them. Adding a 5th canonical case for a future bug is data-only",
+    "(no code change required) — but the file's SHA256 is pinned in",
+    "data/MANIFEST.sha256, so a new entry requires running",
+    "`scripts/refresh-data-manifest.sh` to regenerate the manifest before",
+    "the Docker image will build.",
+    "",
+    "Each entry: { fips, expected_name, expected_state, why }. The why",
+    "field documents WHY this specific county was chosen so future",
+    "maintainers can decide whether it's still relevant.",
+    "",
+    "Lives in backend/data/ (production directory) so it ships in the",
+    "Docker image. Tests load the same file."
+  ],
+  "counties": [
+    {
+      "fips": "13123",
+      "expected_name": "Gilmer",
+      "expected_state": "GA",
+      "why": "Phase 21.B Step 2 origin — the stakeholder's GA flipping query landed on Gilmer; production loader returned 'FIPS 13123' fallback when CSV was missing."
+    },
+    {
+      "fips": "05045",
+      "expected_name": "Faulkner",
+      "expected_state": "AR",
+      "why": "Phase 20.A Step 1.B verification — Faulkner County STR query is the test that confirmed Phase 20.A deployed correctly post-redeploy."
+    },
+    {
+      "fips": "47001",
+      "expected_name": "Anderson",
+      "expected_state": "TN",
+      "why": "Tier 3 oracle scenario; Phase 7L MoS pin (canonical TN test county)."
+    },
+    {
+      "fips": "12095",
+      "expected_name": "Orange",
+      "expected_state": "FL",
+      "why": "reviewer 5/7 portal-vs-bot count discrepancy (Orange FL active count); pinned in portal-check skill."
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+# Phase 21.B Step 2 — checksum manifest for immutable backend/data/ files.
+# Regenerate via scripts/refresh-data-manifest.sh after changing any tracked file.
+# Docker build runs `sha256sum -c MANIFEST.sha256` from data/ to verify.
+b99e9479b4e85849f26e2a734b82b833af92b8f3e250099426584a2a9ba559ec  us_counties.csv
+71a69d9dd5d55af424b8990b6278b0d82145ca1ffb6d6193ec21c81599d14483  canonical_counties.json
+c35e71dc94991484ac7e4b13fb23bc2b1dc89effe9a7df4d3d8389ee531cb310  region_maps.json
+08a071439f947ea1e275317c80977a2f9974fc1ef984462e6665ba0be860d9ed  county_centroids.csv

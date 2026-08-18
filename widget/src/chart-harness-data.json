@@ -1,0 +1,645 @@
+[
+  {
+    "type": "bar",
+    "title": "Days on market \u2014 Georgia counties",
+    "data": {
+      "labels": [
+        "Fulton",
+        "Cobb",
+        "DeKalb",
+        "Cherokee",
+        "Forsyth",
+        "Paulding"
+      ],
+      "datasets": [
+        {
+          "data": [
+            196.0,
+            155.0,
+            121.0,
+            98.0,
+            81.0,
+            60.0
+          ],
+          "backgroundColor": [
+            "rgba(30,51,32,0.75)",
+            "rgba(63,73,43,0.75)",
+            "rgba(96,95,55,0.75)",
+            "rgba(129,118,66,0.75)",
+            "rgba(162,140,78,0.75)",
+            "rgba(196,163,90,0.75)"
+          ],
+          "borderColor": [
+            "#c4a35a",
+            "#c4a35a",
+            "#c4a35a",
+            "#c4a35a",
+            "#c4a35a",
+            "#c4a35a"
+          ],
+          "borderWidth": 1,
+          "borderRadius": 3,
+          "barPercentage": 0.7
+        }
+      ]
+    },
+    "options": {
+      "responsive": true,
+      "maintainAspectRatio": true,
+      "plugins": {
+        "legend": {
+          "display": false
+        },
+        "tooltip": {
+          "enabled": false
+        }
+      },
+      "scales": {
+        "x": {
+          "grid": {
+            "display": false
+          },
+          "border": {
+            "display": false
+          },
+          "ticks": {
+            "color": "#c4a35a",
+            "font": {
+              "size": 9
+            }
+          }
+        },
+        "y": {
+          "display": true,
+          "ticks": {
+            "display": false
+          },
+          "grid": {
+            "display": false
+          },
+          "border": {
+            "display": false
+          }
+        }
+      },
+      "animation": false
+    },
+    "valueLabels": [
+      "196d",
+      "155d",
+      "121d",
+      "98d",
+      "81d",
+      "60d"
+    ],
+    "orientation": "vertical",
+    "rankLabels": [],
+    "subtitle": "lower = faster-moving market",
+    "referenceLine": {
+      "value": 109.5,
+      "label": "median \u00b7 110d"
+    },
+    "barDeltas": [
+      "+79%",
+      "+42%",
+      "+11%",
+      "-11%",
+      "-26%",
+      "-45%"
+    ],
+    "legend": false,
+    "caption": null
+  },
+  {
+    "type": "bar",
+    "title": "Buildable parcels by county \u2014 GA",
+    "data": {
+      "labels": [
+        "Chattahoochee",
+        "Gwinnett",
+        "Muscogee",
+        "DeKalb",
+        "Cherokee",
+        "Forsyth",
+        "Paulding",
+        "Fulton"
+      ],
+      "datasets": [
+        {
+          "data": [
+            196000.0,
+            174000.0,
+            155000.0,
+            121000.0,
+            98000.0,
+            81000.0,
+            70000.0,
+            60000.0
+          ],
+          "backgroundColor": [
+            "rgba(196,163,90,0.85)",
+            "rgba(172,147,81,0.85)",
+            "rgba(148,131,73,0.85)",
+            "rgba(124,115,65,0.85)",
+            "rgba(101,99,56,0.85)",
+            "rgba(77,83,48,0.85)",
+            "rgba(53,67,40,0.85)",
+            "rgba(30,51,32,0.85)"
+          ],
+          "borderColor": [
+            "#c4a35a",
+            "#c4a35a",
+            "#c4a35a",
+            "#c4a35a",
+            "#c4a35a",
+            "#c4a35a",
+            "#c4a35a",
+            "#c4a35a"
+          ],
+          "borderWidth": 1,
+          "borderRadius": 3,
+          "barPercentage": 0.7
+        }
+      ]
+    },
+    "options": {
+      "responsive": true,
+      "maintainAspectRatio": true,
+      "plugins": {
+        "legend": {
+          "display": false
+        },
+        "tooltip": {
+          "enabled": true
+        }
+      },
+      "scales": {
+        "x": {
+          "display": true,
+          "ticks": {
+            "display": false
+          },
+          "grid": {
+            "display": false
+          },
+          "border": {
+            "display": false
+          }
+        },
+        "y": {
+          "grid": {
+            "display": false
+          },
+          "border": {
+            "display": false
+          },
+          "ticks": {
+            "color": "#c4a35a",
+            "font": {
+              "size": 9
+            },
+            "autoSkip": false
+          }
+        }
+      },
+      "animation": false,
+      "indexAxis": "y"
+    },
+    "valueLabels": [
+      "196.0K",
+      "174.0K",
+      "155.0K",
+      "121.0K",
+      "98.0K",
+      "81.0K",
+      "70.0K",
+      "60.0K"
+    ],
+    "orientation": "horizontal",
+    "rankLabels": [
+      "#1 \u00b7 21% of total",
+      "#2 \u00b7 18% of total",
+      "#3 \u00b7 16% of total",
+      "#4 \u00b7 13% of total",
+      "#5 \u00b7 10% of total",
+      "#6 \u00b7 8% of total",
+      "#7 \u00b7 7% of total",
+      "#8 \u00b7 6% of total"
+    ],
+    "subtitle": "top 8 of 159 \u00b7 more = larger inventory",
+    "referenceLine": {
+      "value": 109500.0,
+      "label": "typical county \u2248 109.5K"
+    },
+    "barDeltas": [],
+    "legend": false,
+    "caption": null
+  },
+  {
+    "type": "doughnut",
+    "title": "Parcels by property type \u2014 GA",
+    "subtitle": "arc = share of the total shown",
+    "data": {
+      "labels": [
+        "Vacant",
+        "Buildable",
+        "Agricultural",
+        "Other"
+      ],
+      "datasets": [
+        {
+          "data": [
+            5200.0,
+            3800.0,
+            2200.0,
+            1200.0
+          ],
+          "backgroundColor": [
+            "rgba(30,51,32,0.75)",
+            "rgba(85,88,51,0.75)",
+            "rgba(140,125,70,0.75)",
+            "rgba(196,163,90,0.75)"
+          ],
+          "borderColor": "rgba(10,17,10,0.9)",
+          "borderWidth": 2
+        }
+      ]
+    },
+    "options": {
+      "responsive": true,
+      "maintainAspectRatio": true,
+      "cutout": "62%",
+      "plugins": {
+        "legend": {
+          "position": "right",
+          "labels": {
+            "color": "#c4a35a",
+            "font": {
+              "size": 9
+            },
+            "boxWidth": 8,
+            "padding": 6
+          }
+        },
+        "tooltip": {
+          "enabled": true
+        }
+      }
+    },
+    "legend": true,
+    "centerTotal": "12,400\nin view",
+    "caption": null
+  },
+  {
+    "type": "line",
+    "title": "Median $/acre \u2014 Fulton Co \u00b7 12 mo",
+    "subtitle": "gold = this year \u00b7 faint dashed = last year",
+    "data": {
+      "labels": [
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Jun",
+        "Jul",
+        "Aug",
+        "Sep",
+        "Oct",
+        "Nov",
+        "Dec"
+      ],
+      "datasets": [
+        {
+          "label": "This year",
+          "data": [
+            6900.0,
+            7000.0,
+            7200.0,
+            7600.0,
+            8100.0,
+            8400.0,
+            8600.0,
+            8800.0,
+            9000.0,
+            9100.0,
+            9300.0,
+            9400.0
+          ],
+          "borderColor": "#c4a35a",
+          "borderWidth": 2,
+          "pointRadius": 3,
+          "pointBackgroundColor": "#c4a35a",
+          "fill": true,
+          "backgroundColor": "rgba(196,163,90,0.12)",
+          "tension": 0.35,
+          "spanGaps": true
+        },
+        {
+          "label": "Last year",
+          "data": [
+            6800.0,
+            6850.0,
+            6900.0,
+            6950.0,
+            7000.0,
+            7100.0,
+            7150.0,
+            7200.0,
+            7250.0,
+            7300.0,
+            7350.0,
+            7400.0
+          ],
+          "borderColor": "rgba(168,194,170,0.55)",
+          "borderWidth": 1.5,
+          "borderDash": [
+            5,
+            4
+          ],
+          "pointRadius": 0,
+          "fill": false,
+          "backgroundColor": "transparent",
+          "tension": 0.35,
+          "spanGaps": true
+        }
+      ]
+    },
+    "options": {
+      "responsive": true,
+      "maintainAspectRatio": true,
+      "plugins": {
+        "legend": {
+          "display": true,
+          "position": "top",
+          "labels": {
+            "color": "#c4a35a",
+            "font": {
+              "size": 9
+            },
+            "boxWidth": 10,
+            "padding": 8,
+            "usePointStyle": true
+          }
+        },
+        "tooltip": {
+          "enabled": true
+        }
+      },
+      "scales": {
+        "x": {
+          "grid": {
+            "display": false
+          },
+          "border": {
+            "display": false
+          },
+          "ticks": {
+            "color": "#c4a35a",
+            "font": {
+              "size": 9
+            }
+          }
+        },
+        "y": {
+          "display": false
+        }
+      },
+      "animation": false
+    },
+    "legend": true,
+    "annotations": [
+      {
+        "text": "+36% YTD",
+        "anchor": "top-left"
+      }
+    ],
+    "caption": "Fulton's price per acre climbed 36% this year to $9,400 \u2014 about 14% ahead of last year."
+  },
+  {
+    "type": "line",
+    "title": "$/acre trend \u2014 4 counties \u00b7 12 mo",
+    "subtitle": "brighter = higher price \u00b7 compare trends at a glance",
+    "data": {
+      "labels": [
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Jun",
+        "Jul",
+        "Aug",
+        "Sep",
+        "Oct",
+        "Nov",
+        "Dec"
+      ],
+      "datasets": [
+        {
+          "label": "Fulton",
+          "data": [
+            6900.0,
+            7100,
+            7300,
+            7700,
+            8200,
+            8500,
+            8800,
+            9000,
+            9100,
+            9200,
+            9300,
+            9400
+          ],
+          "borderColor": "rgba(196,163,90,0.75)",
+          "borderWidth": 2,
+          "pointRadius": 2,
+          "pointBackgroundColor": "rgba(196,163,90,0.75)",
+          "fill": false,
+          "backgroundColor": "transparent",
+          "tension": 0.35,
+          "spanGaps": true
+        },
+        {
+          "label": "Gwinnett",
+          "data": [
+            7000.0,
+            7100,
+            7150,
+            7300,
+            7500,
+            7700,
+            7800,
+            7900,
+            8000,
+            8050,
+            8080,
+            8100
+          ],
+          "borderColor": "rgba(140,125,70,0.75)",
+          "borderWidth": 2,
+          "pointRadius": 2,
+          "pointBackgroundColor": "rgba(140,125,70,0.75)",
+          "fill": false,
+          "backgroundColor": "transparent",
+          "tension": 0.35,
+          "spanGaps": true
+        },
+        {
+          "label": "Cherokee",
+          "data": [
+            5800.0,
+            5900,
+            6000,
+            6200,
+            6400,
+            6600,
+            6700,
+            6800,
+            6900,
+            7000,
+            7050,
+            7100
+          ],
+          "borderColor": "rgba(85,88,51,0.75)",
+          "borderWidth": 2,
+          "pointRadius": 2,
+          "pointBackgroundColor": "rgba(85,88,51,0.75)",
+          "fill": false,
+          "backgroundColor": "transparent",
+          "tension": 0.35,
+          "spanGaps": true
+        },
+        {
+          "label": "DeKalb",
+          "data": [
+            6700.0,
+            6650,
+            6700,
+            6750,
+            6700,
+            6750,
+            6800,
+            6820,
+            6850,
+            6870,
+            6880,
+            6900
+          ],
+          "borderColor": "rgba(30,51,32,0.75)",
+          "borderWidth": 2,
+          "pointRadius": 2,
+          "pointBackgroundColor": "rgba(30,51,32,0.75)",
+          "fill": false,
+          "backgroundColor": "transparent",
+          "tension": 0.35,
+          "spanGaps": true
+        }
+      ]
+    },
+    "options": {
+      "responsive": true,
+      "maintainAspectRatio": true,
+      "plugins": {
+        "legend": {
+          "display": true,
+          "position": "top",
+          "labels": {
+            "color": "#c4a35a",
+            "font": {
+              "size": 9
+            },
+            "boxWidth": 10,
+            "padding": 8,
+            "usePointStyle": true
+          }
+        },
+        "tooltip": {
+          "enabled": true
+        }
+      },
+      "scales": {
+        "x": {
+          "grid": {
+            "display": false
+          },
+          "border": {
+            "display": false
+          },
+          "ticks": {
+            "color": "#c4a35a",
+            "font": {
+              "size": 9
+            }
+          }
+        },
+        "y": {
+          "display": false
+        }
+      },
+      "animation": false
+    },
+    "legend": true,
+    "annotations": [],
+    "caption": "Fulton is climbing fastest (+36%); Cherokee offers value plus momentum (+21% off a lower base); DeKalb is flat."
+  },
+  {
+    "type": "doughnut",
+    "title": "EXPORT-HDR QA \u2014 value-range doughnut (humanized legend)",
+    "subtitle": "arc = share of the total shown",
+    "data": {
+      "labels": [
+        "Under $50k",
+        "$50k\u2013$100k",
+        "$100k\u2013$250k",
+        "$250k\u2013$500k",
+        "$500k+"
+      ],
+      "datasets": [
+        {
+          "data": [
+            2110.0,
+            640.0,
+            266.0,
+            232.0,
+            175.0
+          ],
+          "backgroundColor": [
+            "rgba(30,51,32,0.75)",
+            "rgba(71,79,46,0.75)",
+            "rgba(113,107,61,0.75)",
+            "rgba(154,135,75,0.75)",
+            "rgba(196,163,90,0.75)"
+          ],
+          "borderColor": "rgba(10,17,10,0.9)",
+          "borderWidth": 2
+        }
+      ]
+    },
+    "options": {
+      "responsive": true,
+      "maintainAspectRatio": true,
+      "cutout": "62%",
+      "plugins": {
+        "legend": {
+          "position": "right",
+          "labels": {
+            "color": "#c4a35a",
+            "font": {
+              "size": 9
+            },
+            "boxWidth": 8,
+            "padding": 6
+          }
+        },
+        "tooltip": {
+          "enabled": true
+        }
+      }
+    },
+    "legend": true,
+    "centerTotal": "3,423\nin view",
+    "caption": "Top 3 ranges account for 88% of the total across 5 ranges."
+  }
+]
