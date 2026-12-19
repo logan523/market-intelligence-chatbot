@@ -1,10 +1,6 @@
 # Market Intelligence Chatbot
 
-A natural-language analytics chatbot over a large real-estate / land-market
-Elasticsearch dataset, with an embeddable React chat widget. Ask a question in
-plain English; the system classifies intent, generates an Elasticsearch DSL
-query, validates it against a field whitelist, executes it, and streams back a
-formatted, grounded answer.
+Natural-language analytics chatbot: Python/FastAPI backend, React/TypeScript embeddable widget, with validators that stop the model from making up numbers.
 
 This repository is a **portfolio / reference implementation**. It demonstrates a
 production-shaped NL→Elasticsearch pipeline with heavy correctness guardrails,
