@@ -1,45 +1,78 @@
 # Market Intelligence Chatbot
 
-Natural-language analytics chatbot: Python/FastAPI backend, React/TypeScript embeddable widget, with validators that stop the model from making up numbers.
+A production-shaped AI analytics assistant that answers plain-English questions about land and real estate by generating Elasticsearch queries, then checks both the query and the answer with deterministic guardrails before anything reaches the user.
 
-This repository is a **portfolio / reference implementation**. It demonstrates a
-production-shaped NL→Elasticsearch pipeline with heavy correctness guardrails,
-not a turnkey product — it expects your own Elasticsearch cluster, your own LLM
-API key, and an index that matches the documented schema.
+This is the public reference build of the assistant shipped for **Land Portal**, a land data provider, where it runs over an index of 27M+ property records (about 27 million total records, per [`docs/DEMO_QUERIES.md`](docs/DEMO_QUERIES.md); the architecture notes cite 28.5M). The repo contains code and public reference geography only. It ships no client data, and it expects your own Elasticsearch cluster, your own LLM API key, and an index matching [`docs/DATA_DICTIONARY.md`](docs/DATA_DICTIONARY.md).
 
----
+**Stack:** Python / FastAPI backend with SSE streaming, Claude for intent, query generation and narration, Elasticsearch, Redis caching, and an embeddable React / TypeScript chat widget (single IIFE bundle, Shadow DOM).
 
-## What it does
+## The problem it solves
 
-- **Natural language → Elasticsearch DSL.** Users ask things like *"cheapest
-  counties for land in Georgia"* or *"months of supply in a given county"*; the
-  pipeline turns that into a validated aggregation query.
-- **Grounded, streamed answers.** Results are rendered into tables and charts and
-  narrated by an LLM that is constrained by a chain of validators so it can't
-  fabricate numbers the data doesn't support.
-- **Embeddable widget.** A self-contained React IIFE bundle mounts in a Shadow
-  DOM on any page.
+Business users want answers from a large property database without writing queries. Letting an LLM write database queries and narrate results creates two failure modes that matter in production:
 
-## Architecture
+1. **The query can be wrong or unsafe.** The model can reference fields that do not exist, or emit operations that modify data.
+2. **The answer can be wrong even when the query was right.** The model can state a price, percentage, county or table that the returned data does not support.
+
+The design treats the LLM as an untrusted component on both sides of the database: every generated query is validated before execution, and every generated answer is checked against the data it was built from.
+
+## Governed data-to-agent architecture
 
 ```
-User → input validation → intent classification (LLM)
-     → DSL generation (LLM) → field-whitelist validation
-     → Elasticsearch execution → response streaming (LLM, SSE)
+User message
+  -> input validation (length, zero-width chars, spam, prompt-injection patterns, rate limits)
+  -> intent classification (answerable / ambiguous / out of scope)
+  -> query generation (LLM, tool-use constrained output, self-correction up to 3 attempts)
+  -> query guardrails (field allowlist, write-key blocking, result-size cap, ES _validate/query)
+  -> Elasticsearch execution (read-only key)
+  -> deterministic rendering (tables, charts and derived metrics computed in Python)
+  -> narration (LLM) streamed through output guardrails
+  -> user
 ```
 
-- **Backend:** Python / FastAPI. The pipeline lives in `backend/services/`
-  (`pipeline.py` orchestrates; `claude.py` handles the LLM calls; `elasticsearch.py`
-  executes and validates DSL; `prompts/` holds the system prompt).
-- **Widget:** React / TypeScript, built to a single IIFE bundle with Vite.
-- **Correctness layer:** a large set of deterministic validators and render
-  contracts (`hallucination_validator`, `number_grounding_gate`, `honesty_gate`,
-  `precision_contract`, the `render_contracts/` framework) that catch
-  fabricated or inconsistent output before it reaches the user.
+The LLM never talks to the database directly. It proposes a query, code decides whether that query is allowed to run, and code renders the trusted tables and charts that the narration is checked against.
 
-See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) and
-[`docs/DATA_DICTIONARY.md`](docs/DATA_DICTIONARY.md) for the full design and the
-expected index schema.
+## Production AI guardrails
+
+### Query side (before anything executes)
+
+| Guardrail | What it does | Where |
+|---|---|---|
+| Input validation | Rejects oversized input, zero-width characters, gibberish and prompt-injection patterns; rate limits per session, IP and globally | `backend/services/security.py`, pipeline step 1 |
+| Field allowlist | Every field referenced by a generated query must be in `VALID_FIELDS`; unknown fields are rejected and fed back to the model for a retry | `backend/services/elasticsearch.py` |
+| Write blocking | Generated queries containing `script`, `update`, `delete`, `index`, `create` or `reindex` are rejected (`script` is allowed only inside specific read-only pipeline aggregations) | `BLOCKED_DSL_KEYS` in `backend/services/elasticsearch.py` |
+| Result-size cap | Caps documents returned per query | `MAX_RESULTS_SIZE` in `backend/config.py` |
+| Syntax pre-check | Runs the query through the Elasticsearch `_validate/query` API before execution | `validate_query` in `backend/services/elasticsearch.py` |
+| Read-only access | Queries execute with a read-only Elasticsearch key | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), Security Boundaries |
+| Self-correction loop | On validation failure the error is sent back to the model, up to 3 attempts, then a graceful failure message | `backend/services/pipeline.py` |
+
+Note: the architecture doc describes the allowlist as 37 fields. The current `VALID_FIELDS` set in `backend/services/elasticsearch.py` contains 45 entries, so the doc is stale on that count.
+
+### Output side (before the answer reaches the user)
+
+The streaming endpoint in `backend/routers/chat.py` filters tokens on their way out:
+
+- **Sensitive-output scan** drops streamed tokens that match sensitive-content patterns (`security_service.scan_output`).
+- **Banned-phrase and stale-value redaction** (`StreamRedactor`) rewrites disallowed phrasing and stale figures carried over from earlier turns.
+- **Model-written table suppression** (`ModelTableSuppressor`) drops table lines the model writes itself unless they match the deterministically rendered table.
+- **Absent-field guard** (`AbsentFieldGuard`) drops sentences claiming data for fields that are not present in the results.
+- **Number grounding gate** (`NumberGroundingGate`) drops sentences containing dollar or percent figures that do not match the numbers in the rendered table or query results, within a set tolerance. It is enabled by the `number_grounding_gate_enabled` setting (default on) but only armed when `sentence_number_gate_enabled` is on (default off in `backend/config.py`).
+
+After streaming, a second layer checks the completed answer:
+
+- **Deterministic rendering.** Tables, charts and derived metrics are computed in Python from the query results, so the trusted numbers do not come from the model.
+- **Narrator fabrication scrub** removes prose claims (rankings, ranges, bare quantities, leaders) that contradict the rendered table on buffered paths.
+- **County and region guards** strip or reframe prose that names counties not present in the table, or regions the data cannot be filtered to.
+- **Truth-set verification** (`render_truth_set.py`) flags counties named in prose that are not in the rendered result set.
+- **Render contracts** (`backend/services/render_contracts/`) are a small invariant framework with three severities: `mutate` (fix the output, for example filter footers, banned phrases, prose numbers that disagree with the chart), `log` (record the failure), and `block`. Each invariant's severity can be overridden at runtime with an `EMERGENCY_PROMOTE_<NAME>` environment variable.
+
+Honesty note: several of the post-stream checks (truth-set verification, honesty drift, prose precision) currently log findings, and render-contract mutations that are not pure appends correct the stored copy rather than the text already streamed. The live-stream filters in the router are the checks that act before the user sees the text.
+
+## Verification
+
+- **CI** ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) byte-compiles the backend and builds the widget on every push and pull request.
+- **Widget tests** live in `widget/src/*.test.ts(x)` (Vitest) and `widget/e2e/` (Playwright), but they are not wired into CI, and the Vitest config references a `widget/vitest.setup.ts` file that is not committed, so `npm test` does not currently run from a clean clone.
+- **Backend:** there is no committed backend test suite in this repo. The guardrails above are enforced at runtime; they are not covered by automated evals here.
+- **Demo queries** with expected answers are listed in [`docs/DEMO_QUERIES.md`](docs/DEMO_QUERIES.md).
 
 ## Running it
 
@@ -56,22 +89,17 @@ python3 -m uvicorn main:app --host 0.0.0.0 --port 8000
 cd widget
 npm install
 npm run dev          # dev server
-npm run build        # → dist/ (single IIFE bundle)
+npm run build        # builds dist/ (single IIFE bundle)
 ```
 
-You supply your own Elasticsearch cluster and LLM key via `backend/.env`
-(see `backend/.env.example`). The pipeline expects an index whose fields match
-`docs/DATA_DICTIONARY.md`; against an arbitrary index it will run but won't
-return meaningful answers without remapping the index/field names.
+Against an arbitrary index the pipeline will run, but it will not return meaningful answers without remapping the index and field names.
 
-## Correctness layer
+## Documentation
 
-The pipeline is wrapped in deterministic validators and render contracts that
-catch fabricated or inconsistent output before it reaches the user — see
-`backend/services/` (`hallucination_validator`, `number_grounding_gate`,
-`honesty_gate`, `precision_contract`, and the `render_contracts/` framework).
-
+- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md): pipeline steps, model configuration, caching, security boundaries
+- [`docs/DATA_DICTIONARY.md`](docs/DATA_DICTIONARY.md): expected index schema
+- [`docs/DEMO_QUERIES.md`](docs/DEMO_QUERIES.md): example questions and expected answers
 
 ## License
 
-MIT — see [`LICENSE`](LICENSE).
+MIT. See [`LICENSE`](LICENSE).
