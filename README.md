@@ -69,9 +69,9 @@ Honesty note: several of the post-stream checks (truth-set verification, honesty
 
 ## Verification
 
-- **CI** ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) byte-compiles the backend and builds the widget on every push and pull request.
-- **Widget tests** live in `widget/src/*.test.ts(x)` (Vitest) and `widget/e2e/` (Playwright), but they are not wired into CI, and the Vitest config references a `widget/vitest.setup.ts` file that is not committed, so `npm test` does not currently run from a clean clone.
-- **Backend:** there is no committed backend test suite in this repo. The guardrails above are enforced at runtime; they are not covered by automated evals here.
+- **CI** ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) byte-compiles the backend, runs the offline guardrail evals, builds the widget, and runs the Vitest widget tests on every push and pull request.
+- **Widget tests** live in `widget/src/*.test.ts(x)` (Vitest) and `widget/e2e/` (Playwright). From a clean clone, `cd widget && npm install && npm test` runs the Vitest suite. Playwright e2e tests are still a separate local step (`npm run test:e2e`) and are not wired into CI.
+- **Guardrail evals** live in [`backend/evals/`](backend/evals/README.md). The default path is offline and needs no API keys or Elasticsearch cluster. It checks the field allowlist, write-key blocking, result-size cap, input validation, output scanning, and the stream-side answer checks against the functions the pipeline already uses.
 - **Demo queries** with expected answers are listed in [`docs/DEMO_QUERIES.md`](docs/DEMO_QUERIES.md).
 
 ## Running it
@@ -90,6 +90,14 @@ cd widget
 npm install
 npm run dev          # dev server
 npm run build        # builds dist/ (single IIFE bundle)
+npm test             # Vitest unit tests
+```
+
+**Guardrail evals**
+```bash
+cd backend
+pip install -r requirements.txt
+PYTHONPATH=. python evals/run_guardrail_evals.py
 ```
 
 Against an arbitrary index the pipeline will run, but it will not return meaningful answers without remapping the index and field names.
@@ -99,6 +107,9 @@ Against an arbitrary index the pipeline will run, but it will not return meaning
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md): pipeline steps, model configuration, caching, security boundaries
 - [`docs/DATA_DICTIONARY.md`](docs/DATA_DICTIONARY.md): expected index schema
 - [`docs/DEMO_QUERIES.md`](docs/DEMO_QUERIES.md): example questions and expected answers
+- [`docs/DECISION_WRITE_BLOCKING.md`](docs/DECISION_WRITE_BLOCKING.md): why generated write operations are rejected before execution
+- [`docs/POSTMORTEM_EXPORT_BUTTON.md`](docs/POSTMORTEM_EXPORT_BUTTON.md): Export button regressions recorded in the widget source and tests
+- [`backend/evals/README.md`](backend/evals/README.md): how to run the guardrail evals
 
 ## License
 

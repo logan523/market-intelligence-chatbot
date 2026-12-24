@@ -18,6 +18,8 @@ jobs:
         run: cd backend && pip install -r requirements.txt
       - name: Byte-compile
         run: cd backend && python -m compileall -q .
+      - name: Guardrail evals (offline)
+        run: cd backend && PYTHONPATH=. python evals/run_guardrail_evals.py && PYTHONPATH=. python -m pytest evals/test_guardrail_evals.py
 
   widget-build:
     name: Widget builds
@@ -27,4 +29,4 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
-      - run: cd widget && npm install && npm run build
+      - run: cd widget && npm install && npm run build && npm test
